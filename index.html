@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlazeBalm®</title>
+    <meta name="description"
+        content="BlazeBalm is a compostable, bio-based wildfire protection membrane that wraps a home before fire arrives. No water, no power, no crew.">
+    <meta name="theme-color" content="#0A0F1C">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BlazeBalm — Wildfire protection, re-engineered.">
+    <meta property="og:description"
+        content="A compostable membrane that wraps your home in minutes. No water. No power. No crew.">
+    <!-- TODO: Replace with cinematic hero still once asset is ready -->
+    <meta property="og:image" content="/assets/img/og-blazebalm.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BlazeBalm — Wildfire protection, re-engineered.">
+    <meta name="twitter:description"
+        content="A compostable membrane that wraps your home in minutes. No water. No power. No crew.">
+    <meta name="twitter:image" content="/assets/img/og-blazebalm.jpg">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0F1C'/%3E%3Cpath d='M16 4c0 6-6 8-6 14a6 6 0 0012 0c0-3-2-5-3-7 0 3-2 5-4 5s-3-2-3-5c0-2 2-4 4-7z' fill='%23FF5B1F'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/sections.css">
+    <link rel="stylesheet" href="assets/css/scenes-3d.css">
+    <link rel="stylesheet" href="assets/css/sections-lower.css">
+    <link rel="stylesheet" href="assets/css/polish.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/map.js" defer></script>
+    <script src="assets/js/scroll-scenes.js" defer></script>
+    <script src="assets/js/house-wrap.js" defer></script>
+    <script src="assets/js/sections.js" defer></script>
+    <script src="assets/js/polish.js" defer></script>
+</head>
+
+<body>
+    <!-- Intro overlay -->
+    <div id="intro-overlay" aria-hidden="true"><span class="intro-logo">BlazeBalm<sup>®</sup></span></div>
+    <!-- Scroll progress -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <!-- Skip to content -->
+    <a href="#hero" class="skip-link">Skip to content</a>
+    <!-- Custom cursor -->
+    <div id="custom-cursor" aria-hidden="true">
+        <div class="cursor-dot"></div>
+    </div>
+    <!-- Nav -->
+    <nav id="site-nav" class="site-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner container">
+            <a href="#hero" class="nav-logo">BlazeBalm<sup>®</sup></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#reality">The Problem</a></li>
+                <li><a href="#map">The Map</a></li>
+                <li><a href="#product">The Product</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#waitlist">Waitlist</a></li>
+            </ul>
+            <div class="nav-ctas"><a href="#form-pilot" class="btn btn-ghost btn-sm-nav">Apply to Pilot</a><a
+                    href="#waitlist" class="btn btn-primary btn-sm-nav">Join Waitlist</a></div>
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu"
+                aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu" role="dialog" aria-label="Mobile navigation" hidden>
+        <ul class="mobile-links">
+            <li><a href="#reality">The Problem</a></li>
+            <li><a href="#map">The Map</a></li>
+            <li><a href="#product">The Product</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#waitlist">Waitlist</a></li>
+            <li><a href="#waitlist" class="btn btn-primary">Join Waitlist</a></li>
+        </ul>
+    </div>
+
+    <section id="hero" class="section-hero" role="banner">
+        <div class="hero-gradient-bg"></div>
+        <canvas id="hero-embers-canvas" aria-hidden="true"></canvas>
+
+        <!-- Cinematic glow orb -->
+        <div class="hero-orb" aria-hidden="true"></div>
+
+        <!-- Animated horizon line -->
+        <div class="hero-horizon" aria-hidden="true">
+            <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="horizon-grad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="transparent" />
+                        <stop offset="30%" stop-color="rgba(255,91,31,0.3)" />
+                        <stop offset="50%" stop-color="rgba(255,138,61,0.5)" />
+                        <stop offset="70%" stop-color="rgba(255,91,31,0.3)" />
+                        <stop offset="100%" stop-color="transparent" />
+                    </linearGradient>
+                </defs>
+                <path d="M0,180 Q200,120 400,140 T800,130 T1200,145 L1440,135 L1440,200 L0,200 Z" fill="var(--bg-deep)"
+                    opacity="0.95" />
+                <path d="M0,180 Q200,120 400,140 T800,130 T1200,145 L1440,135" fill="none" stroke="url(#horizon-grad)"
+                    stroke-width="2" />
+            </svg>
+        </div>
+
+        <!-- House silhouette at horizon -->
+        <svg class="hero-house-silhouette" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,400 L0,300 Q200,320 400,280 T800,290 T1200,270 L1440,250 L1440,400 Z" fill="var(--bg-deep)" />
+            <path d="M 680,290 L 680,240 L 720,210 L 760,240 L 760,290 Z" fill="var(--bg-deep)" stroke="var(--bg-deep)"
+                stroke-width="2" />
+        </svg>
+
+        <div class="hero-content container">
+            <div class="hero-label fade-up-hero">BLAZEBALM&reg; &mdash; WILDFIRE PROTECTION</div>
+
+            <h1 class="hero-title" aria-label="Before fire arrives.">
+                <span class="word-split">Before</span>
+                <span class="word-split">fire</span>
+                <span class="word-split">arrives.</span>
+            </h1>
+
+            <p class="hero-subline fade-up-hero">A compostable membrane that wraps your home in minutes. No water. No
+                power. No crew.</p>
+
+            <div class="hero-actions fade-up-hero">
+                <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+                <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span class="scroll-label">SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- 2. THE REALITY -->
+    <section id="reality" class="section-reality">
+        <canvas id="reality-embers-canvas" aria-hidden="true"></canvas>
+        <div class="reality-topo-bg" aria-hidden="true"></div>
+        <div class="reality-pin-container">
+            <div class="reality-ember-storm"></div>
+            <div class="reality-content container">
+                <div class="reality-step step-1">
+                    <h2>Most homes don't burn<br>from the fire front.</h2>
+                </div>
+                <div class="reality-step step-2">
+                    <h2 class="reality-embers-headline">They burn from embers<br>you never see coming.</h2>
+                </div>
+                <div class="reality-step step-3">
+                    <div class="reality-stat">
+                        <span class="stat-number tabular-nums" id="stat-ignite">0</span><span
+                            class="stat-symbol">%</span>
+                    </div>
+                    <p class="lead">of home ignitions in wildfire are caused by wind-borne embers.</p>
+                    <cite class="stat-source">Source: IBHS, 2019</cite>
+                </div>
+                <div class="reality-step step-4">
+                    <div class="reality-stat">
+                        <span class="stat-number tabular-nums" id="stat-ember-dist">0</span><span
+                            class="stat-symbol">km</span>
+                    </div>
+                    <p class="lead">the distance embers have been recorded ahead of the fire front.</p>
+                    <cite class="stat-source">Source: FireSmart BC, 2021</cite>
+                </div>
+                <div class="reality-step step-5">
+                    <div class="reality-stat">
+                        <span class="stat-prefix-inline">$</span><span class="stat-number tabular-nums"
+                            id="stat-losses">0</span><span class="stat-symbol">B</span>
+                    </div>
+                    <p class="lead">insured losses from the 2025 Los Angeles fires alone.</p>
+                    <cite class="stat-source">Source: Swiss Re, 2025</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. THE WILDFIRE MAP -->
+    <section id="map" class="section-map">
+        <!-- Map Container -->
+        <div id="globe-container"></div>
+
+        <!-- UI Overlays -->
+        <div class="map-ui-layer">
+
+            <!-- Top Left: Legend -->
+            <div class="map-legend fade-up">
+                <div class="map-label">LIVE WILDFIRE RISK</div>
+                <div class="legend-item">
+                    <span class="legend-dot dot-risk"></span>
+                    <span>Acute wildfire risk zone</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot dot-protected"></span>
+                    <span>Protected with BlazeBalm</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot dot-active pulse"></span>
+                    <span>Active fire in last 24h</span>
+                </div>
+            </div>
+
+            <!-- Top Right: Toggles -->
+            <div class="map-toggles fade-up">
+                <button class="toggle-pill active" data-type="residential">RESIDENTIAL</button>
+                <button class="toggle-pill" data-type="construction">CONSTRUCTION</button>
+                <button class="toggle-pill" data-type="hoa">HOA</button>
+            </div>
+
+            <!-- Bottom Left: Info Card (Hidden initially) -->
+            <div class="map-info-card" id="risk-info-card">
+                <div class="risk-score-container">
+                    <div class="radial-gauge">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="gauge-fill" id="gauge-fill" cx="50" cy="50" r="45" stroke-dasharray="283"
+                                stroke-dashoffset="283"></circle>
+                        </svg>
+                        <div class="gauge-text" id="risk-score-text">--</div>
+                    </div>
+                    <div class="risk-score-label">Risk Score<br>(1-10)</div>
+                </div>
+
+                <div class="risk-stats">
+                    <div class="risk-stat">
+                        <strong id="stat-incidents">--</strong>
+                        <span>Fire incidents in 50km (5 yrs)</span>
+                    </div>
+                    <div class="risk-stat">
+                        <strong id="stat-distance">-- km</strong>
+                        <span>Nearest historical fire</span>
+                    </div>
+                </div>
+
+                <div class="info-cta">
+                    <p class="eligibility">You're eligible for protection.</p>
+                    <a href="#waitlist" class="btn btn-primary btn-sm" id="btn-join-protected">Join waitlist</a>
+                </div>
+            </div>
+
+            <!-- Bottom Center: Search -->
+            <div class="map-search-container fade-up">
+                <form id="map-search-form">
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="map-search-input" placeholder="Type your address or postcode..."
+                            autocomplete="off">
+                        <ul id="search-suggestions" class="search-suggestions"></ul>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-search-risk">Check my risk</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. THE PRODUCT -->
+    <section id="product" class="section-product-3d">
+
+
+        <!-- WebGL Canvas Container -->
+        <div id="three-container"></div>
+
+        <!-- Mobile SVG Fallback Container -->
+        <div id="mobile-svg-fallback" class="hidden">
+            <svg viewBox="0 0 800 600" class="house-svg">
+                <g id="house-base" stroke="var(--ash-muted)" stroke-width="2" fill="none">
+                    <path d="M 200 400 L 200 250 L 400 150 L 600 250 L 600 400 Z" />
+                    <rect x="350" y="300" width="100" height="100" />
+                    <rect x="250" y="280" width="60" height="60" />
+                    <rect x="490" y="280" width="60" height="60" />
+                </g>
+                <!-- Membrane layer that grows via CSS -->
+                <path id="svg-membrane" d="M 180 410 L 180 240 L 400 130 L 620 240 L 620 410 Z"
+                    fill="rgba(111, 207, 151, 0.2)" stroke="var(--membrane)" stroke-width="4" stroke-dasharray="2000"
+                    stroke-dashoffset="2000" />
+            </svg>
+        </div>
+
+        <!-- Title Overlay -->
+        <div class="product-title-overlay">
+            <h2>Wraps your home.<br>Before fire arrives.</h2>
+        </div>
+
+        <!-- Final Text Overlay -->
+        <div class="product-final-overlay">
+            <h2>Applied from the ground.<br>In minutes.<br>By one person.</h2>
+        </div>
+
+        <!-- Callout Cards Overlay -->
+        <div class="callout-cards-container">
+            <div class="product-callout callout-1">
+                <div class="callout-num">01</div>
+                <h3>Physical Barrier</h3>
+                <p>Blocks embers from entering vents, gaps, and eaves.</p>
+            </div>
+
+            <div class="product-callout callout-2">
+                <div class="callout-num">02</div>
+                <h3>Intumescence</h3>
+                <p>Expands under heat to create a protective char layer.</p>
+            </div>
+
+            <div class="product-callout callout-3">
+                <div class="callout-num">03</div>
+                <h3>Thermal Management</h3>
+                <p>Slows heat transfer to the structure beneath.</p>
+            </div>
+
+            <div class="product-callout callout-4">
+                <div class="callout-num">04</div>
+                <h3>Active Chemistry</h3>
+                <p>Suppresses flame growth on contact.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section-how-it-works">
+        <div class="container">
+            <div class="hiw-header text-center"><span class="section-label">HOW IT WORKS</span>
+                <h2>Four steps. One person.<br>Minutes, not hours.</h2>
+            </div>
+            <div class="hiw-grid">
+                <div class="hiw-card hiw-reveal" data-delay="0">
+                    <div class="hiw-scene scene-store">
+                        <div class="s-floor"></div>
+                        <div class="s-box">
+                            <div class="s-box-face s-front"></div>
+                            <div class="s-box-face s-side"></div>
+                            <div class="s-box-face s-top"></div>
+                        </div>
+                        <div class="s-roll">
+                            <div class="s-roll-inner"></div>
+                        </div>
+                        <div class="s-glow"></div>
+                    </div>
+                    <div class="hiw-num">01</div>
+                    <h3>Store</h3>
+                    <p>Buy ahead of fire season and keep it rolled in your garage, ready.</p>
+                </div>
+                <div class="hiw-card hiw-reveal" data-delay="100">
+                    <div class="hiw-scene scene-deploy">
+                        <div class="s-floor"></div>
+                        <div class="d-house">
+                            <div class="d-wall"></div>
+                            <div class="d-roof"></div>
+                            <div class="d-door"></div>
+                        </div>
+                        <div class="d-membrane"></div>
+                        <div class="d-figure">
+                            <div class="d-head"></div>
+                            <div class="d-body"></div>
+                        </div>
+                    </div>
+                    <div class="hiw-num">02</div>
+                    <h3>Deploy</h3>
+                    <p>When warnings issue, one person unrolls it from the ground. Five to fifteen minutes.</p>
+                </div>
+                <div class="hiw-card hiw-reveal" data-delay="200">
+                    <div class="hiw-scene scene-protect">
+                        <div class="s-floor"></div>
+                        <div class="p-house">
+                            <div class="p-wall"></div>
+                            <div class="p-roof"></div>
+                        </div>
+                        <div class="p-shield"></div>
+                        <div class="p-ember p-e1"></div>
+                        <div class="p-ember p-e2"></div>
+                        <div class="p-ember p-e3"></div>
+                        <div class="p-ember p-e4"></div>
+                        <div class="p-ember p-e5"></div>
+                        <div class="p-pulse"></div>
+                    </div>
+                    <div class="hiw-num">03</div>
+                    <h3>Protect</h3>
+                    <p>The membrane holds through ember storms, radiant heat, and spot fires — for hours.</p>
+                </div>
+                <div class="hiw-card hiw-reveal" data-delay="300">
+                    <div class="hiw-scene scene-compost">
+                        <div class="c-ground"></div>
+                        <div class="c-pile"></div>
+                        <div class="c-sprout c-s1">
+                            <div class="c-stem"></div>
+                            <div class="c-leaf"></div>
+                        </div>
+                        <div class="c-sprout c-s2">
+                            <div class="c-stem"></div>
+                            <div class="c-leaf c-leaf-r"></div>
+                        </div>
+                        <div class="c-particle c-p1"></div>
+                        <div class="c-particle c-p2"></div>
+                        <div class="c-particle c-p3"></div>
+                    </div>
+                    <div class="hiw-num">04</div>
+                    <h3>Compost</h3>
+                    <p>After the danger passes, remove and compost. No residue, no plastic, no waste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. WHAT MAKES IT DIFFERENT -->
+    <section id="different" class="section-different">
+        <div class="container">
+            <div class="diff-header text-center">
+                <span class="section-label">WHY BLAZEBALM</span>
+                <h2>The Only Complete Solution</h2>
+                <p>Every other approach fails when the infrastructure goes down.</p>
+            </div>
+            <div class="comparison-panel">
+                <table class="comp-table" role="table">
+                    <thead>
+                        <tr>
+                            <th class="comp-corner"></th>
+                            <th class="comp-hero-col">BlazeBalm</th>
+                            <th>Sprinklers</th>
+                            <th>Chemical Retardants</th>
+                            <th>Foil Wraps</th>
+                            <th>Nothing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">Works without water supply</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-partial">&#9679;</span></td>
+                            <td><span class="comp-check-muted">&#10003;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                        </tr>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">Works without electricity</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-check-muted">&#10003;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                        </tr>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">Deployed by one untrained person</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                        </tr>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">Non-toxic / compostable</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-partial">&#9679;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-partial">&#9679;</span></td>
+                        </tr>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">Deploys before fire arrives</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-partial">&#9679;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                        </tr>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">Protects for hours, not minutes</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-partial">&#9679;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-partial">&#9679;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                        </tr>
+                        <tr class="comp-row">
+                            <td class="comp-criteria">No petrochemical plastic</td>
+                            <td class="comp-hero-cell"><span class="comp-check">&#10003;</span></td>
+                            <td><span class="comp-check-muted">&#10003;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-x">&#10007;</span></td>
+                            <td><span class="comp-check-muted">&#10003;</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="comp-bottom text-center">
+                <p class="comp-tagline">One category. One product. No trade-offs.</p>
+                <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nature" class="section-nature">
+        <div class="container nature-split">
+            <div class="nature-left">
+                <div class="flow-timeline">
+                    <div class="flow-line" id="flow-line-el"></div>
+                    <!-- Animated green SVG lifecycle path -->
+                    <svg class="flow-svg-path" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true">
+                        <path id="lifecycle-svg-line" d="M20,0 C30,50 10,150 20,200 C30,250 10,350 20,400" fill="none"
+                            stroke="var(--membrane)" stroke-width="3" stroke-linecap="round" stroke-dasharray="600"
+                            stroke-dashoffset="600" />
+                    </svg>
+                    <div class="flow-stage fs-reveal" data-stage="1">
+                        <div class="flow-icon"><i data-lucide="sprout"></i></div>
+                        <div class="flow-label">
+                            <h4>Grown</h4>
+                            <p>Agricultural and mycelium-derived biomass, cultivated in Scotland.</p>
+                        </div>
+                    </div>
+                    <div class="flow-stage fs-reveal" data-stage="2">
+                        <div class="flow-icon"><i data-lucide="flask-conical"></i></div>
+                        <div class="flow-label">
+                            <h4>Formulated</h4>
+                            <p>Combined with food-grade, plant-based binders. Zero PFAS, zero phosphates.</p>
+                        </div>
+                    </div>
+                    <div class="flow-stage fs-reveal" data-stage="3">
+                        <div class="flow-icon"><i data-lucide="shield-check"></i></div>
+                        <div class="flow-label">
+                            <h4>Membrane</h4>
+                            <p>Pressed into a flexible, lightweight, rollable sheet. 96% biobased.</p>
+                        </div>
+                    </div>
+                    <div class="flow-stage fs-reveal" data-stage="4">
+                        <div class="flow-icon"><i data-lucide="recycle"></i></div>
+                        <div class="flow-label">
+                            <h4>Returned</h4>
+                            <p>After use, removes cleanly and composts. Back to the soil in months.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nature-right fade-up">
+                <span class="section-label">CERTIFIED &amp; VERIFIED</span>
+                <h2>Protection that doesn't leave a trace.</h2>
+                <p>BlazeBalm is 96% biobased — certified by the USDA BioPreferred program and aligned with EN 13501-1,
+                    NFPA 701, and ASTM E84 fire performance standards. No petrochemical plastics. No toxic runoff. Safe
+                    near waterways, wildlife, and food-producing land.</p>
+                <div class="cert-badges">
+                    <div class="cert-badge"><span class="cert-icon"></span><span>USDA<br>BioPreferred</span></div>
+                    <div class="cert-badge"><span class="cert-icon"></span><span>EN 13501-1</span></div>
+                    <div class="cert-badge"><span class="cert-icon"></span><span>NFPA 701</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="numbers" class="section-numbers">
+        <div class="numbers-container container">
+            <div class="number-stat ns-reveal">
+                <div class="ns-value"><span class="ns-num" data-target="50">0</span><span class="ns-suffix">M+</span>
+                </div>
+                <p>homes at wildfire risk across our launch markets</p>
+            </div>
+            <div class="number-stat ns-reveal">
+                <div class="ns-value"><span class="ns-num" data-target="5">0</span><span class="ns-suffix">min</span>
+                </div>
+                <p>average deployment time per 100 m² of wall</p>
+            </div>
+            <div class="number-stat ns-reveal">
+                <div class="ns-value"><span class="ns-num" data-target="200">0</span><span class="ns-suffix">m²</span>
+                </div>
+                <p>average home coverage at $12 per square metre</p>
+            </div>
+            <div class="number-stat ns-reveal">
+                <div class="ns-value"><span class="ns-num" data-target="5">0</span><span class="ns-suffix">years</span>
+                </div>
+                <p>product shelf life, stored and ready</p>
+            </div>
+            <div class="number-stat ns-reveal">
+                <div class="ns-value"><span class="ns-num" data-target="96">0</span><span class="ns-suffix">%</span>
+                </div>
+                <p>biobased content, certified</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="waitlist" class="section-waitlist">
+        <div class="container">
+            <div class="wl-header text-center fade-up"><span class="section-label">TAKE ACTION</span>
+                <h2>Take Early Action</h2>
+                <p>Production is scaling. Secure your protection now.</p>
+            </div>
+            <div class="wl-cards">
+                <div class="wl-card wl-card-homeowner fade-up">
+                    <h3>Protect your home.</h3>
+                    <p class="wl-sub">Join the waitlist. You'll hear from us before next fire season.</p>
+                    <form id="form-homeowner" class="wl-form" novalidate>
+                        <div class="fg"><label for="wl-email">Email</label><input type="email" id="wl-email" required
+                                placeholder="jane@example.com" autocomplete="email"></div>
+                        <div class="fg"><label for="wl-postcode">Postcode / ZIP</label><input type="text"
+                                id="wl-postcode" required placeholder="90210" autocomplete="postal-code"></div>
+                        <div class="fg"><label for="wl-country">Country</label><select id="wl-country" required>
+                                <option value="">Select…</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="AU">Australia</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="ES">Spain</option>
+                                <option value="PT">Portugal</option>
+                                <option value="GR">Greece</option>
+                                <option value="OTHER">Other</option>
+                            </select></div><button type="submit" class="btn btn-primary w-full">Join Waitlist</button>
+                    </form>
+                    <div class="wl-success" id="wl-success" hidden>
+                        <div class="wl-success-icon">✓</div>
+                        <p>You're in. Your area is now on our protection map.</p>
+                    </div>
+                </div>
+                <div class="wl-card wl-card-pilot fade-up">
+                    <h3>Pilot BlazeBalm at scale.</h3>
+                    <p class="wl-sub">Bulk deployment, custom pricing, ESG reporting.</p>
+                    <form id="form-pilot" class="wl-form" novalidate>
+                        <div class="fg-row">
+                            <div class="fg"><label for="pl-name">Name</label><input type="text" id="pl-name" required
+                                    placeholder="Jane Doe" autocomplete="name"></div>
+                            <div class="fg"><label for="pl-org">Organisation</label><input type="text" id="pl-org"
+                                    required placeholder="Acme Corp"></div>
+                        </div>
+                        <div class="fg-row">
+                            <div class="fg"><label for="pl-role">Role</label><input type="text" id="pl-role" required
+                                    placeholder="Risk Manager"></div>
+                            <div class="fg"><label for="pl-email">Work Email</label><input type="email" id="pl-email"
+                                    required placeholder="jane@acme.com" autocomplete="email"></div>
+                        </div>
+                        <div class="fg-row">
+                            <div class="fg"><label for="pl-type">Site Type</label><select id="pl-type" required>
+                                    <option value="">Select…</option>
+                                    <option value="hoa">HOA</option>
+                                    <option value="construction">Construction</option>
+                                    <option value="insurance">Insurance</option>
+                                    <option value="municipal">Municipal</option>
+                                </select></div>
+                            <div class="fg"><label for="pl-units">Approx. Units</label><input type="number"
+                                    id="pl-units" placeholder="200" min="1"></div>
+                        </div><button type="submit" class="btn btn-outline-ember w-full">Apply to Pilot</button>
+                    </form>
+                    <div class="wl-success" id="pl-success" hidden>
+                        <div class="wl-success-icon">✓</div>
+                        <p>We'll be in touch within 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="section-mission">
+        <div class="container">
+            <div class="mission-inner fade-up">
+                <span class="section-label">OUR STORY</span>
+                <h2>Built in a wildfire-affected Scottish community.<br>For everyone with something to lose.</h2>
+                <div class="founder-row">
+                    <div class="founder-portrait">
+                        <div class="fp-circle"><i data-lucide="user"
+                                style="width:40px;height:40px;color:var(--ash-muted)"></i></div><span class="fp-name">Dr
+                            Alisha Fuller-Armah</span><span class="fp-title">Founder &amp; CEO</span>
+                    </div>
+                    <div class="founder-story">
+                        <p>Growing up in the fire-prone landscapes of south-west Scotland, Dr Fuller-Armah watched
+                            conventional protection fail — always too late, too dependent on water, too toxic. She
+                            founded BlazeBalm to build what didn't exist: a membrane that deploys before evacuation,
+                            requires no infrastructure, and composts when the danger passes. The result is a 96%
+                            biobased barrier that a single person can apply in minutes, holding through ember storms and
+                            radiant heat for hours.</p>
+                    </div>
+                </div>
+                <div class="partner-section">
+                    <h4 class="partner-heading">Backed By</h4>
+                    <div class="partner-logos">
+                        <span class="partner-logo">Innovate UK</span>
+                        <span class="partner-logo">Scottish Enterprise</span>
+                        <span class="partner-logo">IBioIC</span>
+                        <span class="partner-logo">Royal Institution</span>
+                        <span class="partner-logo">Undaunted Imperial</span>
+                        <span class="partner-logo">USDA BioPreferred</span>
+                    </div>
+                </div>
+                <p class="mission-closing">Wildfire is accelerating. We must scale faster.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand-col">
+                    <a href="#hero" class="footer-logo">BlazeBalm<sup>®</sup></a>
+                    <p class="footer-tagline">Before fire arrives.</p>
+                    <form class="footer-newsletter" aria-label="Newsletter signup"><label for="footer-email"
+                            class="sr-only">Email for newsletter</label><input type="email" id="footer-email"
+                            placeholder="your@email.com" autocomplete="email" required><button type="submit"
+                            aria-label="Subscribe"><i data-lucide="arrow-right"
+                                style="width:18px;height:18px"></i></button></form>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#product">What it is</a></li>
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#map">Map</a></li>
+                        <li><a href="#different">Compare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#mission">Mission</a></li>
+                        <li><a href="#nature">Science</a></li>
+                        <li><a href="#mission">Partners</a></li>
+                        <li><a href="mailto:press@blazebalm.com">Press</a></li>
+                        <li><a href="mailto:info@blazebalm.com">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Cookie settings</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy">&copy; 2026 BlazeBalm Ltd. All rights reserved.</span>
+                <div class="footer-region"><button class="region-btn active">UK</button><button
+                        class="region-btn">US</button><button class="region-btn">AU</button></div>
+                <div class="footer-social"><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn"><i data-lucide="linkedin" style="width:18px;height:18px"></i></a></div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
